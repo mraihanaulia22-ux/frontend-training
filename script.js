@@ -13,3 +13,16 @@ badge.addEventListener('click', function () {
         badge.classList.add('badge-busy');
     }
 });
+
+
+
+const targets = [
+    'Kuasai Fondasi HTML, CSS & Modern JS',
+    'Slicing Figma ke React & Tailwind CSS',
+    'Membangun Proyek Mobile dengan React Native / Expo',
+    'Menguasai TypeScript & State Management (Bonus)'
+];
+
+const targetList = document.querySelector('#target-list');
+
+targetList.innerHTML = targets.map(item => `<li>${item}</li>`).join(''); 
