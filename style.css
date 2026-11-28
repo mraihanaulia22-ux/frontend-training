@@ -37,6 +37,14 @@ main {
     font-weight: bold;
     padding: 4px 12px;
     border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2 ease;
+}
+
+.badge.badge-busy {
+    background-color: #fee2e2;
+    color: #b91c1c;
 }
 
 .button-group .btn {
