@@ -26,3 +26,31 @@ const targets = [
 const targetList = document.querySelector('#target-list');
 
 targetList.innerHTML = targets.map(item => `<li>${item}</li>`).join(''); 
+
+const fetchGithubData = async () => {
+    try {
+        const response = await fetch('https://api.github.com/users/mraihanaulia22-ux');
+
+        if (!response.ok) {
+            throw new Error('Gagal mengambil data dari Github');
+        }
+
+        const data = await response.json();
+
+        const avatarImg = document.querySelector('#avatar');
+        avatarImg.src = data.avatar_url;
+
+        const bioText = document.querySelector('#github-bio');
+        bioText.textContent = data.bio || 'Frontend & UI/UX Enthusiast';
+
+        const repoCount = document.querySelector('#repo-count');
+        repoCount.textContent = `Public Repo: ${data.public_repo || data.public_repo}`;
+    
+    } catch (error) {
+        consol.error('Terjadi Kesalahan:', error);
+        document.querySelector('#github-bio').textContent = 'Gagal memuat Profile Github.';
+    };
+
+    fetchGithubData();
+    
+}
