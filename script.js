@@ -44,13 +44,13 @@ const fetchGithubData = async () => {
         bioText.textContent = data.bio || 'Frontend & UI/UX Enthusiast';
 
         const repoCount = document.querySelector('#repo-count');
-        repoCount.textContent = `Public Repo: ${data.public_repo || data.public_repo}`;
+        repoCount.textContent = `Public Repo: ${data.public_repo || data.public_repos}`;
     
     } catch (error) {
-        consol.error('Terjadi Kesalahan:', error);
+        console.error('Terjadi Kesalahan:', error);
         document.querySelector('#github-bio').textContent = 'Gagal memuat Profile Github.';
     };
 
-    fetchGithubData();
-    
 }
+
+fetchGithubData();
