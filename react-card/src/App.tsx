@@ -54,6 +54,17 @@ const ProjectCard = ({ title, tag, description }:
   ]
 
   function App() {
+
+    const [selectedTag, setSelectedTag] =
+    useState('Semua');
+
+    const categories = ['Semua', 'Figma', 'HTML/CSS/JS', 'Tailwind CSS', 'React'];
+
+    const filteredProjects = projects.filter((project) => {
+      if (selectedTag === 'Semua') return true;
+      return project.tag === selectedTag;
+    });
+
     return (
       <div style={{ maxWidth: '500px', margin: '40px auto', fontFamily: 'sans-serif', padding: '0 16px'}}>
         <h1>Portofolio Proyek Saya</h1>
@@ -68,15 +79,32 @@ const ProjectCard = ({ title, tag, description }:
         tag="HTML/CSS/JS"
         description="Integrasi Github API dengan Vanilla Javascript"/> */}
 
+        {/* Button untuk filter  */}
 
-        {[projects.map((projects) => (
-          <ProjectCard
-          key= {projects.id}
-          title= {projects.title}
-          tag= {projects.tag}
-          description= {projects.description}
-          />
-        ))]}
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '20px' }}>
+          {categories.map((category) => (
+            <button key={category} onClick={() => setSelectedTag(category)}
+            style={{ padding: '6px 14px', borderRadius: '999px', border: '1px solid #cbd5e1', cursor: 'pointer', fontWeight: 'bold',
+              backgroundColor: selectedTag === category ? '#2563eb' : '#ffffff',
+              color: selectedTag === category ? '#ffffff' : '#334155',
+             }}>{category}</button>
+          ))}
+
+        </div>
+
+        {/* Tampilkan Project atau Isi Item berdasarkan Filter Tag */}
+        
+        {filteredProjects.length === 0 ? (
+          <p style={{ textAlign: 'center', color: '#64748b', padding: '32px', backgroundColor: '#fff', borderRadius: '12px' }}>Belom Ada Project untuk Kategori "{selectedTag}"</p>
+        ) : (
+          filteredProjects.map((project) => (
+            <ProjectCard
+            key={project.id}
+            title={project.title}
+            tag={project.tag}
+            description={project.description}/>
+          ))
+        )}
 
 
       </div>
